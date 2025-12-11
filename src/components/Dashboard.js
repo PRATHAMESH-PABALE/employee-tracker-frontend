@@ -1,0 +1,33 @@
+import React, { useEffect, useState } from "react";
+import { getEmployees } from "../services/employeeService";
+import { PieChart, Pie, Cell } from "recharts";
+
+const Dashboard = () => {
+  const [employees, setEmployees] = useState([]);
+
+  useEffect(() => {
+    getEmployees().then((res) => setEmployees(res.data));
+  }, []);
+
+  const data = employees.map(emp => ({
+    name: emp.name,
+    value: emp.tasksCompleted
+  }));
+
+  const COLORS = ["#0088FE", "#00C49F", "#FFBB28", "#FF8042"];
+
+  return (
+    <div style={{ textAlign: "center" }}>
+      <h1>Employee Dashboard</h1>
+      <PieChart width={400} height={400}>
+        <Pie data={data} dataKey="value" nameKey="name" cx="50%" cy="50%" outerRadius={150} fill="#8884d8">
+          {data.map((entry, index) => (
+            <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
+          ))}
+        </Pie>
+      </PieChart>
+    </div>
+  );
+};
+
+export default Dashboard;
